@@ -156,16 +156,23 @@ export default function Home() {
                     {r.status === "out_of_stock" && r.reason && (
                       <p className="mt-1 text-sm font-medium text-amber-700">{r.reason}</p>
                     )}
+                    {typeof r.confidence === "number" && (
+                      <div className="mt-2 flex items-center gap-2">
+                        <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                          r.confidence >= 0.85
+                            ? "bg-green-100 text-green-800"
+                            : "bg-yellow-100 text-yellow-800"
+                        }`}>
+                          {Math.round(r.confidence * 100)}% match
+                        </span>
+                        <span className="text-xs text-[#8a776a] truncate">{r.reason}</span>
+                      </div>
+                    )}
                     {r.url && (
                       <a href={r.url} target="_blank" rel="noreferrer"
-                         className="mt-1 inline-block text-sm text-[#b5651d] underline">
+                         className="mt-2 inline-block text-sm text-[#b5651d] underline">
                         View on {r.platform} →
                       </a>
-                    )}
-                    {typeof r.confidence === "number" && (
-                      <p className="mt-1 text-xs text-[#8a776a]">
-                        match confidence: {Math.round(r.confidence * 100)}% · {r.reason}
-                      </p>
                     )}
                     {r.status === "not_listed" && r.reason && (
                       <p className="mt-1 text-xs text-[#8a776a]">{r.reason}</p>

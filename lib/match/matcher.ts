@@ -271,7 +271,9 @@ export function scoreCandidate(
 
   // --- confidence: weight model + attributes; brand already gated ---
   const required = CATEGORY_RULES[target.category].requiredAttributes;
-  const attrScore = required.length === 0 ? 1 : (v.known === 0 ? 0.5 : v.matched / v.known);
+  // If required attrs exist but NONE were found on the candidate, penalise harder
+  // (0.3 instead of 0.5) — an unverifiable variant is weaker than a verified one.
+  const attrScore = required.length === 0 ? 1 : (v.known === 0 ? 0.3 : v.matched / v.known);
   const confidence = Number((0.25 + 0.4 * modelScore + 0.35 * attrScore).toFixed(2));
 
   const variantConfirmed = isVariantConfirmed(target, v.matchedKeys);
